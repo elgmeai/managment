@@ -1,4 +1,5 @@
 const express = require("express");
+require('dotenv').config();
 const mongoose = require("mongoose");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
@@ -60,8 +61,12 @@ const orders =[];
 
 //socket io
 io.on('connection', (socket) => {
+  
   console.log('a user connected');
   console.log(socket.id);
+  socket.on("getallList",()=>{
+    socket.emit("newRequestFromCamp", orders);
+  });
   socket.emit("newRequestFromCamp", orders);
   socket.on("addRequestFromCamp", async (arg) => {
    const counter = require("./models/counter")
@@ -77,7 +82,7 @@ io.on('connection', (socket) => {
     io.emit("newRequestFromCamp", orders);
   });
 });
-
-server.listen(5000, '0.0.0.0', () => {
+const PORT = process.env.PORT || 5000;
+server.listen(PORT, () => {
   console.log('server running at http://localhost:5000');
 });

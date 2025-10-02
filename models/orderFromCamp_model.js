@@ -29,7 +29,7 @@ const orderSchema = new mongoose.Schema({
   finalStatus: { type: String },
 
 
-  createdAt: { type: String, default: () => new Date().toISOString() },
+  createdAt: { type: String, default: "" },
 });
 
 
